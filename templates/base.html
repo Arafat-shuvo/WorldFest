@@ -1,0 +1,16 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore 50 remarkable festivals around the world. Discover traditions, cultures and official festival resources.">
+  <title>{% block title %}WorldFest — Explore the World's Festivals{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="{% url 'festival_list' %}"><span>✦</span> WORLD<span class="brand-accent">FEST</span></a><nav><a href="{% url 'festival_list' %}">Explore festivals</a><a href="#about">About</a></nav></header>
+{% block content %}{% endblock %}
+<footer id="about"><div class="footer-brand">WORLD<span>FEST</span></div><p>A little window into the world's cultures, celebrations and traditions.</p><small>Educational project · Festival dates may vary each year. Check official sources before travelling.</small></footer>
+</body></html>
