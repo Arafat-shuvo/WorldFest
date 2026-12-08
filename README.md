@@ -1,146 +1,114 @@
-# Django CRUD Operations
+# WorldFest — Explore 50 Festivals Around the World 🌍
 
-A beginner-friendly Django web application demonstrating the four fundamental CRUD (Create, Read, Update, and Delete) operations using Python, Django, HTML, CSS, and SQLite.
-
-## Overview
-
-This project demonstrates how to build a simple database-driven web application using the Django framework. It allows users to create, view, update, and delete records through an intuitive web interface.
-
-The project is designed to help beginners understand Django's core concepts, including models, views, URL routing, templates, database migrations, and ORM operations.
+A Django-powered festival discovery website featuring **50 festivals from different countries and regions**. Explore cultural celebrations, religious observances, seasonal events, carnivals, music and arts festivals.
 
 ## Features
 
-- **Create:** Add new records to the database.
-- **Read:** Retrieve and display existing records.
-- **Update:** Edit and modify existing records.
-- **Delete:** Remove records from the database.
-- **Database Integration:** Manage application data using SQLite.
-- **Django Admin:** Manage database records through the built-in admin interface.
+- Curated catalogue of 50 world festivals with country, region, typical month, category and emoji.
+- Individual festival detail pages with background, traditions and useful external links.
+- Search by festival name, country or description.
+- Filter by region and category.
+- Responsive design for desktop, tablet and mobile.
+- Django ORM + SQLite database.
+- Django Admin for managing festival records.
 
-## Technologies Used
+## Tech Stack
 
-| Technology | Purpose |
-|---|---|
-| Python | Backend Programming |
-| Django | Web Framework |
-| HTML5 | Page Structure |
-| CSS3 | Styling |
-| SQLite | Database Management |
-| Bootstrap | Responsive UI (if applicable) |
+- Python 3
+- Django
+- SQLite
+- HTML5, CSS3
+- Google Fonts
 
 ## Project Structure
 
 ```text
-crud/
-│
+puja_2026/
 ├── manage.py
-├── db.sqlite3
-│
-├── crud/
-│   ├── __init__.py
+├── requirements.txt
+├── festival_explorer/
 │   ├── settings.py
 │   ├── urls.py
-│   ├── asgi.py
 │   └── wsgi.py
-│
-└── app/
-    ├── migrations/
-    ├── templates/
-    ├── models.py
-    ├── views.py
-    ├── urls.py
-    └── admin.py
+├── festivals/
+│   ├── management/commands/seed_festivals.py
+│   ├── migrations/
+│   ├── models.py
+│   ├── views.py
+│   ├── urls.py
+│   └── admin.py
+├── templates/
+│   ├── base.html
+│   └── festivals/
+│       ├── index.html
+│       └── detail.html
+└── static/css/style.css
 ```
 
-## Installation and Setup
+## Run Locally (Ubuntu / Linux / macOS)
 
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Arafat-shuvo/crud.git
+git clone https://github.com/Arafat-shuvo/puja_2026.git
+cd puja_2026
 ```
 
-### 2. Navigate to the Project Directory
+### 2. Create and activate a virtual environment
 
 ```bash
-cd crud
+python3 -m venv .venv
+source .venv/bin/activate
 ```
 
-### 3. Create a Virtual Environment
+### 3. Install dependencies
 
 ```bash
-python -m venv venv
+pip install -r requirements.txt
 ```
 
-### 4. Activate the Virtual Environment
-
-**Windows:**
+### 4. Create database tables
 
 ```bash
-venv\Scripts\activate
-```
-
-**Linux / macOS:**
-
-```bash
-source venv/bin/activate
-```
-
-### 5. Install Dependencies
-
-```bash
-pip install django
-```
-
-### 6. Apply Database Migrations
-
-```bash
-python manage.py makemigrations
+python manage.py makemigrations festivals
 python manage.py migrate
 ```
 
-### 7. Run the Development Server
+### 5. Load the 50 festival records
+
+```bash
+python manage.py seed_festivals
+``
+
+Running the seed command again is safe: it updates existing festival records instead of creating duplicates.
+
+### 6. Start the development server
 
 ```bash
 python manage.py runserver
 ```
 
-### 8. Open the Application
+Open **http://127.0.0.1:8000/** in your browser.
 
-Visit the following URL in your web browser:
+## Admin Panel
 
-```text
-http://127.0.0.1:8000/
-```
+Create an admin account:
 
-## Learning Objectives
+```bash
+python manage.py createsuperuser
+``
 
-Through this project, you will learn:
+Then visit **http://127.0.0.1:8000/admin/** to add, edit, search and manage festival entries.
 
-- Django project and app structure.
-- Creating and managing Django models.
-- Performing CRUD operations using Django ORM.
-- Handling HTTP requests with views.
-- Configuring URL routing.
-- Rendering dynamic HTML templates.
-- Managing database migrations.
-- Using the Django Admin Panel.
+## Notes About Festival Links and Dates
 
-## Future Improvements
-
-- Implement user authentication and authorization.
-- Add search and filtering functionality.
-- Integrate pagination.
-- Improve UI with Bootstrap.
-- Add form validation and error handling.
-- Implement Django REST Framework APIs.
+The catalogue links to official festival websites where available, or to relevant government tourism, cultural heritage or destination portals. A link is not necessarily the organiser's dedicated festival page. Festival dates can change every year; lunar-calendar and seasonal festivals are shown with approximate periods. Always check the linked source before planning a visit.
 
 ## Author
 
-**Md. Arafat Hossain**
-
+**Md. Arafat Hossain**  
 GitHub: [@Arafat-shuvo](https://github.com/Arafat-shuvo)
 
 ---
 
-If you find this project helpful, consider giving it a ⭐ on GitHub!
+Made for learning Django and exploring cultures around the world. ✨
