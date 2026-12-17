@@ -12,6 +12,8 @@ A Django-powered festival discovery website featuring **50 festivals from differ
 - Django ORM + SQLite database.
 - Django Admin for managing festival records.
 
+
+
 ## Tech Stack
 
 - Python 3
